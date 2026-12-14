@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite João Davi · 1 aninho</title>
+<meta name="claude:search" content="Convite digital animado de aniversário de 1 ano para João Davi, com vídeo de astronauta na Lua, convite com data e local, e botões para confirmar presença, ver o local e sugestões de presentes. Visual azul marinho e branco, tema espacial.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1b33; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: system-ui, sans-serif; }
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    background: #dfe7f3;
+    overflow: hidden;
+  }
+  .screen { position: absolute; inset: 0; display: none; }
+  .screen.on { display: block; }
+
+  /* Tela 1: vídeo */
+  #s1 { background: #0d1b33; }
+  #s1 video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0d1b33; }
+  #start {
+    position: absolute; inset: 0; border: 0; cursor: pointer;
+    background: rgba(13, 27, 51, 0.55); color: #fff;
+    font: 700 clamp(16px, 4.2vh, 26px)/1.2 system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 6%;
+  }
+  #start span { background: #f4ead8; color: #1e3a5f; padding: 2.5% 5%; border-radius: 999px; }
+  #skip {
+    position: absolute; right: 4%; top: 3%; border: 0; border-radius: 999px; padding: 1% 3%;
+    background: rgba(255,255,255,0.85); color: #1e3a5f; font: 600 14px system-ui, sans-serif; cursor: pointer;
+  }
+
+  /* Telas 2 e 3: imagens com botões invisíveis por cima */
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hot {
+    position: absolute; top: 77%; height: 17%;
+    display: block; border-radius: 40px;
+    background: transparent; border: 0; padding: 0; margin: 0; appearance: none; -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent; cursor: pointer;
+  }
+  .hot-gift { left: 9%;  width: 25%; }
+  .hot-rsvp { left: 38%; width: 25%; }
+  .hot-map  { left: 68%; width: 25%; }
+  .debug .hot { background: rgba(255, 0, 0, 0.25); outline: 2px solid red; }
+
+  #s3 .sky { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% 0%, #f4f7fb 0%, #dfe7f3 45%, #b9c9e2 100%); }
+  #s3 .moon { position: absolute; left: 4%; top: 5%; width: 26%; height: auto; opacity: 0.95; }
+
+  .back {
+    position: absolute; left: 4%; top: 3%; border: 0; border-radius: 999px; padding: 1% 3%;
+    background: rgba(30, 58, 95, 0.9); color: #fff; font: 600 14px system-ui, sans-serif; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <section class="screen on" id="s1">
+    <video id="v" src="convite.mp4" playsinline preload="auto"></video>
+    <button id="start" type="button"><span>Toque para abrir o convite</span></button>
+    <button id="skip" type="button">Pular</button>
+  </section>
+
+  <section class="screen" id="s2">
+    <img class="art" src="convite.png" alt="Convite João Davi 1 aninho: 09 de janeiro de 2027, Mariú Garden às 16h30">
+    <button class="hot hot-gift" type="button" id="btnGift" aria-label="Sugestões de presentes"></button>
+    <a class="hot hot-rsvp" href="https://wa.me/5588994614145" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <a class="hot hot-map" href="https://www.google.com/maps/place/mariu+garden/data=!4m2!3m1!1s0x7eb49c595e58c45:0x1da7c385d6a1c04f?sa=X&amp;ved=1t:242&amp;ictx=111" target="_blank" rel="noopener" aria-label="Local da festa no Google Maps"></a>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="sky"></div>
+    <img class="moon" src="moon.png" alt="">
+    <img class="art" src="presentes_t.png" alt="Sugestões de presentes: roupa tamanho 2 anos, calçados 24/25 e brinquedos">
+    <button class="back" type="button" id="btnBack">Voltar</button>
+  </section>
+
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const v = $('v');
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  }
+
+  $('start').addEventListener('click', () => {
+    $('start').style.display = 'none';
+    v.play().catch(() => { $('start').style.display = ''; });
+  });
+  v.addEventListener('ended', () => show('s2'));
+  $('skip').addEventListener('click', () => { v.pause(); show('s2'); });
+  $('btnGift').addEventListener('click', () => show('s3'));
+  $('btnBack').addEventListener('click', () => show('s2'));
+
+  if (location.search.includes('debug')) $('stage').classList.add('debug');
+</script>
+</body>
+</html>
